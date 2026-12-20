@@ -1,0 +1,4 @@
+text,url
+"URGENT: Account suspended. Verify password immediately!",http://198.51.100.12/login/verify/account
+"Bonjour, la réunion aura lieu demain à 10h.",https://docs.example.org/project/meeting
+"Please reset your bank password immediately!",http://secure-verify-login.example.net/auth/confirm-password

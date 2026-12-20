@@ -1,0 +1,6 @@
+Pré-audit IA enrichi par des sources externes le 17/12/2026.
+80 exemples examinés; 14 uncertain; 5 désaccords potentiels; 19 cas à confirmer humainement.
+Accord descriptif sur les cas pré-annotés résolus : 61/66 = 92,4 %.
+E-P-08 (RAM, suivi RL001097064) renforcé en phishing par corroboration externe.
+U-P-16 reste uncertain malgré un indice d’association à une liste de domaines C2; C2 ne signifie pas automatiquement phishing.
+Aucune URL de l’échantillon n’a été ouverte. La validation humaine n’est PAS terminée.

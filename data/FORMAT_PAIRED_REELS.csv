@@ -1,0 +1,3 @@
+text,url,label
+"Project meeting tomorrow at 10h",https://docs.example.org/meeting,legitimate
+"Urgent verify password immediately",http://192.0.2.1/login/verify,phishing

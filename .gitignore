@@ -1,0 +1,40 @@
+.venv/
+__pycache__/
+.pytest_cache/
+exports/*
+!exports/.gitkeep
+*.pyc
+.DS_Store
+models/*_avant_entrainement.*
+data/emails_reels.csv
+data/urls_iscx2016.csv
+data/paired_reels.csv
+
+# Donnees externes/privées : ne pas versionner
+data/Phishing_Email_public.csv
+data/emails_CANDIDATS_NON_AUDITES.csv
+data/public_email_receipt.json
+data/provenance.json
+data/*.zip
+models/*_real.joblib
+
+# Poids transformer lourds (à joindre explicitement au ZIP de remise)
+models/distilbert_model/
+models/distilbert_test_predictions.csv
+
+# Secrets
+.env
+.env.*
+!.env.example
+*credentials*
+*password*
+*secret*
+*.pem
+*.key
+venv/
+ENV/
+.mypy_cache/
+.ruff_cache/
+
+data/urls_reelles.csv
+data/raw/iscx2016/*.csv

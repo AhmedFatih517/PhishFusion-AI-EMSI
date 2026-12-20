@@ -1,0 +1,22 @@
+{
+  "dataset": "ISCX-URL2016",
+  "official_reference": "https://www.unb.ca/cic/datasets/url-2016.html",
+  "user_observed_download_page": "https://cicresearch.ca/CICDataset/ISCX-URL-2016/browse.php?t=1794908586758",
+  "user_capture": "docs/preuves/Capture_portail_CIC_ISCX_2026-11-17.png",
+  "capture_date_user_supplied": "2026-11-17",
+  "file_names_provided": [
+    "All.csv",
+    "Phishing.csv",
+    "All_BestFirst.csv"
+  ],
+  "sha256_local_files": {
+    "Phishing.csv": "99c732baf469f76fe7fa79e28291b3fb685d06b86e307f26ba09fd2ba7d8ae99",
+    "All_BestFirst.csv": "d2ca43bf280107f8f632a250ccdab289e33be32554c256e4a9f77eed13916eec",
+    "All.csv": "39bd96b0c4738daf7be9db7fb9561512afa5599ab34484aa5b7e70c1c55034c5"
+  },
+  "provider_origin_statement": "The user provided a screenshot of the CICResearch dataset browser and these three CSVs; the files match the expected schema. No independent provider-signed hash was available to authenticate the bytes.",
+  "raw_urls_present": false,
+  "url_live_classifier_uses_this_feature_dataset": false,
+  "independent_domain_split_possible_from_these_csvs": false,
+  "status": "Provenance documentée par URL et capture fournie par l’étudiant; intégrité locale SHA256; non authentifiée cryptographiquement par le fournisseur."
+}

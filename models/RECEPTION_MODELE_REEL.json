@@ -1,0 +1,16 @@
+{
+  "version": "Remise scientifique avec modèle et données réelles",
+  "date": "2026-11-17",
+  "bundle_sha256": "1ac10fa32010fab9b3bdb321663906ae7850829fd756937ba74c7478f662511d",
+  "bundle_size_bytes": 11317510,
+  "metrics_sha256": "7ae89403cb8301ff6e78514d1a2c55c173c8057612d1d4e71eaeb3cf9276af1a",
+  "provenance_sha256": "0a987c9c65a47506e8e60dd381b21945f8270e8ae77eb52c181fc05fcf129038",
+  "emails_sha256": "8f3eb70ee24705e19887cf810de3fcf87cd5079904ab149dc6754c98aea061b1",
+  "urls_sha256": "7c2af29a0b58736701bef94080378294914fd68611a7f9d6b8400a55d311317a",
+  "paired_sha256": "a347cfa806e66020053a2475f4ea20052e8bdc090573734005d39bfb1cd27f55",
+  "url_domain_groups_overlap": 0,
+  "url_domain_test_n": 9933,
+  "iscx_benchmark": "79 features numeric, separate from online lexical URL model",
+  "independent_domain_validation": "URL brutes corpus Kaggle (NOT ISCX)",
+  "scientific_caution": "Les labels de tous les exemples et les campagnes chronologiques ne sont pas certifiés ; la fusion ne gagne pas en Macro-F1 sur les 128 paires."
+}

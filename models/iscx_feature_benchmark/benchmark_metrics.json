@@ -1,0 +1,243 @@
+{
+  "dataset_name": "ISCX-URL2016 : données numériques à 79 variables (CSV transmis, accès CIC documenté)",
+  "input_file": "data/raw/iscx2016/All.csv",
+  "input_sha256": "39bd96b0c4738daf7be9db7fb9561512afa5599ab34484aa5b7e70c1c55034c5",
+  "original_provider_verified": false,
+  "origin_note": "Capture du navigateur CIC/UNB fournie, empreinte locale calculée ; provenance documentée mais non authentifiée par hash du fournisseur.",
+  "feature_count": 79,
+  "features": [
+    "Querylength",
+    "domain_token_count",
+    "path_token_count",
+    "avgdomaintokenlen",
+    "longdomaintokenlen",
+    "avgpathtokenlen",
+    "tld",
+    "charcompvowels",
+    "charcompace",
+    "ldl_url",
+    "ldl_domain",
+    "ldl_path",
+    "ldl_filename",
+    "ldl_getArg",
+    "dld_url",
+    "dld_domain",
+    "dld_path",
+    "dld_filename",
+    "dld_getArg",
+    "urlLen",
+    "domainlength",
+    "pathLength",
+    "subDirLen",
+    "fileNameLen",
+    "this.fileExtLen",
+    "ArgLen",
+    "pathurlRatio",
+    "ArgUrlRatio",
+    "argDomanRatio",
+    "domainUrlRatio",
+    "pathDomainRatio",
+    "argPathRatio",
+    "executable",
+    "isPortEighty",
+    "NumberofDotsinURL",
+    "ISIpAddressInDomainName",
+    "CharacterContinuityRate",
+    "LongestVariableValue",
+    "URL_DigitCount",
+    "host_DigitCount",
+    "Directory_DigitCount",
+    "File_name_DigitCount",
+    "Extension_DigitCount",
+    "Query_DigitCount",
+    "URL_Letter_Count",
+    "host_letter_count",
+    "Directory_LetterCount",
+    "Filename_LetterCount",
+    "Extension_LetterCount",
+    "Query_LetterCount",
+    "LongestPathTokenLength",
+    "Domain_LongestWordLength",
+    "Path_LongestWordLength",
+    "sub-Directory_LongestWordLength",
+    "Arguments_LongestWordLength",
+    "URL_sensitiveWord",
+    "URLQueries_variable",
+    "spcharUrl",
+    "delimeter_Domain",
+    "delimeter_path",
+    "delimeter_Count",
+    "NumberRate_URL",
+    "NumberRate_Domain",
+    "NumberRate_DirectoryName",
+    "NumberRate_FileName",
+    "NumberRate_Extension",
+    "NumberRate_AfterPath",
+    "SymbolCount_URL",
+    "SymbolCount_Domain",
+    "SymbolCount_Directoryname",
+    "SymbolCount_FileName",
+    "SymbolCount_Extension",
+    "SymbolCount_Afterpath",
+    "Entropy_URL",
+    "Entropy_Domain",
+    "Entropy_DirectoryName",
+    "Entropy_Filename",
+    "Entropy_Extension",
+    "Entropy_Afterpath"
+  ],
+  "total_input_rows": 36707,
+  "raw_classes": {
+    "defacement": 7930,
+    "benign": 7781,
+    "malware": 6712,
+    "phishing": 7586,
+    "spam": 6698
+  },
+  "retained_classes": {
+    "benign": 7464,
+    "phishing": 7359
+  },
+  "exact_feature_duplicates_removed": 544,
+  "contradictory_identical_features_removed": 0,
+  "invalid_numeric_by_feature": {
+    "NumberRate_Extension": 7355,
+    "Entropy_DirectoryName": 1826,
+    "Entropy_Filename": 190,
+    "avgpathtokenlen": 271,
+    "NumberRate_AfterPath": 3,
+    "Entropy_Extension": 3,
+    "argPathRatio": 9,
+    "NumberRate_DirectoryName": 9,
+    "NumberRate_FileName": 9,
+    "Entropy_Afterpath": 3
+  },
+  "unrecognized_labels_skipped": 0,
+  "split": {
+    "strategy": "stratified random after exact-feature deduplication",
+    "seed": 42,
+    "train": 11858,
+    "test": 2965,
+    "domain_grouping_possible": false,
+    "reason": "Raw URL strings, domains and campaign dates absent from these CSVs"
+  },
+  "baseline_logreg": {
+    "n_test": 2965,
+    "accuracy": 0.960202,
+    "macro_f1": 0.960202,
+    "recall_phishing": 0.963995,
+    "precision_phishing": 0.956199,
+    "fpr": 0.043537,
+    "pr_auc": 0.993787,
+    "confusion_matrix": [
+      [
+        1428,
+        65
+      ],
+      [
+        53,
+        1419
+      ]
+    ]
+  },
+  "iscx_xgboost_features": {
+    "n_test": 2965,
+    "accuracy": 0.985835,
+    "macro_f1": 0.985834,
+    "recall_phishing": 0.987092,
+    "precision_phishing": 0.984417,
+    "fpr": 0.015405,
+    "pr_auc": 0.9989,
+    "confusion_matrix": [
+      [
+        1470,
+        23
+      ],
+      [
+        19,
+        1453
+      ]
+    ]
+  },
+  "top_features": [
+    {
+      "feature": "tld",
+      "importance": 0.216511
+    },
+    {
+      "feature": "domainUrlRatio",
+      "importance": 0.199858
+    },
+    {
+      "feature": "domain_token_count",
+      "importance": 0.133986
+    },
+    {
+      "feature": "pathLength",
+      "importance": 0.050005
+    },
+    {
+      "feature": "domainlength",
+      "importance": 0.03581
+    },
+    {
+      "feature": "urlLen",
+      "importance": 0.031548
+    },
+    {
+      "feature": "NumberofDotsinURL",
+      "importance": 0.02852
+    },
+    {
+      "feature": "ldl_getArg",
+      "importance": 0.02152
+    },
+    {
+      "feature": "ldl_url",
+      "importance": 0.021145
+    },
+    {
+      "feature": "delimeter_path",
+      "importance": 0.020566
+    },
+    {
+      "feature": "LongestPathTokenLength",
+      "importance": 0.018198
+    },
+    {
+      "feature": "longdomaintokenlen",
+      "importance": 0.014157
+    },
+    {
+      "feature": "ldl_path",
+      "importance": 0.011895
+    },
+    {
+      "feature": "SymbolCount_Directoryname",
+      "importance": 0.011676
+    },
+    {
+      "feature": "Extension_DigitCount",
+      "importance": 0.010844
+    }
+  ],
+  "interpretation": "This is a separate numeric-feature benchmark. It does not replace or retrain the live raw-URL lexical model.",
+  "manual_label_audit": "not possible to verify actual URLs from numeric features alone",
+  "independent_dataset": "All_BestFirst.csv and Phishing.csv are derived/overlapping subsets, not external tests.",
+  "limitations": [
+    "Random split may leak domain/campaign patterns; no raw domains to group",
+    "Original downloads not authenticated solely from CSV contents",
+    "NaN sentinel values in multiple features",
+    "No claim of real-world generalization",
+    "Never interpret spam/malware/defacement as phishing"
+  ],
+  "environment": {
+    "numpy": "2.3.5",
+    "xgboost": "3.1.3",
+    "sklearn": "1.8.0"
+  },
+  "run_utc": "2026-11-16T17:16:12.190788+00:00",
+  "download_page_observed_by_user": "https://cicresearch.ca/CICDataset/ISCX-URL-2016/browse.php?t=1794908586758",
+  "source_attribution_evidence": "Capture CICResearch fournie le 2026-11-17 et hashes SHA256 locaux. Pas de hash publié par l’organisme.",
+  "source_verified_via_browser_capture": true
+}

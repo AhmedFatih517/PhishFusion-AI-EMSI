@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>PhishFusion AI — EMSI · Projet 03</title>
+  <link rel="icon" type="image/png" href="/static/logo_phishing.png">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Navigation principale">
+    <div class="sidebar-brand">
+      <img class="brand-logo" src="/static/logo_phishing.png" alt="Logo PhishFusion AI">
+      <div><strong>PhishFusion AI</strong><small>Projet 03 · EMSI</small></div>
+    </div>
+    <div class="sidebar-heading">NAVIGATION</div>
+  <nav class="tabs" role="tablist" aria-label="Navigation du projet">
+    <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="analyse">Analyser un e-mail</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="batch">Analyse CSV</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="comparison">Comparaison des modèles</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="iscx">Benchmark ISCX</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="method">Méthodologie</button>
+  </nav>
+    <div class="sidebar-foot">
+      <strong>Projet EMSI</strong>
+      <span>Ahmed FATIH · Yahya NORRI</span>
+      <span>Encadrant : Moumen Idrissi</span>
+    </div>
+  </aside>
+  <div class="page">
+  <header class="topbar">
+    <div class="topbar-title">
+      <span class="topbar-kicker">PROJET 03</span>
+      <span>Intelligence artificielle pour la cybersécurité</span>
+    </div>
+    <div class="header-meta">
+      <span class="school">EMSI · 5CIRA-G1 · 2026/2027</span>
+      <span class="model-status" id="model-state">Vérification du modèle…</span>
+    </div>
+  </header>
+
+  <div class="intro">
+    <div>
+      <p class="eyebrow">ANALYSE DE SÉCURITÉ</p>
+      <h1>Vérifier un e-mail ou une URL</h1>
+      <p>Analyse du texte et des liens, détection d'indices suspects et rapport de vérification.</p>
+    </div>
+    <div class="intro-side"><strong>Mode local</strong><span>Les liens ne sont jamais ouverts.</span></div>
+  </div>
+
+  <main>
+    <section id="panel-analyse" class="tab-panel" role="tabpanel">
+      <div class="analysis-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Message à examiner</h2>
+              <p>Collez un texte, indiquez une URL ou importez un fichier .eml.</p>
+            </div>
+          </div>
+          <form id="email-form" novalidate>
+            <label class="field-label" for="email-text">Sujet et contenu de l'e-mail</label>
+            <textarea id="email-text" name="text" rows="8" placeholder="Ex. : Bonjour, votre compte doit être vérifié…" maxlength="60000"></textarea>
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="manual-url">URL à analyser <span class="optional">(facultatif)</span></label>
+                <input id="manual-url" name="url" type="text" placeholder="https://exemple.com/connexion" maxlength="2048" spellcheck="false" autocomplete="off">
+              </div>
+            </div>
+            <label class="field-label" for="eml-file">Importer un e-mail <span class="optional">(.eml, 2 Mo maximum)</span></label>
+            <input id="eml-file" name="eml" type="file" accept=".eml,message/rfc822">
+            <p class="helper">Les pièces jointes ne sont pas analysées. Le fichier .eml remplace le texte saisi lorsqu'il est importé.</p>
+            <div class="action-row">
+              <button type="submit" class="btn btn-primary" id="analyze-btn">Lancer l'analyse</button>
+              <button type="button" class="btn btn-outline" id="clear-btn">Effacer</button>
+            </div>
+            <div class="samples">
+              <span>Exemples :</span>
+              <button type="button" class="text-button" id="sample-phish">Message suspect</button>
+              <button type="button" class="text-button" id="sample-legit">Message légitime</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel result-panel">
+          <div class="panel-heading">
+            <div><h2>Résultat de l'analyse</h2><p>Verdict du modèle et comparaison des scores.</p></div>
+          </div>
+          <div class="result-empty" id="result-empty">
+            <div class="empty-line"></div>
+            <h3>Aucune analyse pour le moment</h3>
+            <p>Entrez un message ou une URL, puis cliquez sur « Lancer l'analyse ».</p>
+          </div>
+          <div id="result-content" hidden>
+            <div class="verdict-card" id="verdict-card">
+              <div class="minor-label">VERDICT</div>
+              <div class="verdict-text" id="verdict-text"></div>
+              <div class="result-context" id="result-context"></div>
+            </div>
+            <div class="section-small-title">Niveau de risque estimé</div>
+            <div class="risk-number" id="risk-number">—</div>
+            <div class="progress-track"><div class="progress-fill" id="risk-bar"></div></div>
+            <div class="score-list" id="score-list"></div>
+            <button type="button" class="btn btn-outline btn-full" id="report-btn">Télécharger le rapport PDF</button>
+          </div>
+          <p class="tiny-note">Ces scores ne sont pas calibrés. Une absence de détection ne signifie pas que le message est sûr.</p>
+          <div class="error" id="email-error" role="alert" hidden></div>
+        </article>
+      </div>
+      <div class="detail-grid" id="detail-grid" hidden>
+        <article class="panel detail-panel"><h3>Indices observés</h3><ul id="signal-list" class="simple-list"></ul></article>
+        <article class="panel detail-panel"><h3>Liens extraits</h3><p class="helper">Affichés sous une forme neutralisée ; aucun lien cliquable.</p><ul id="urls-list" class="simple-list mono-urls"></ul></article>
+        <article class="panel detail-panel"><h3>Conseils de vérification</h3><ul id="advice-list" class="simple-list"></ul></article>
+      </div>
+    </section>
+
+    <section id="panel-batch" class="tab-panel" role="tabpanel" hidden>
+      <article class="panel wide-panel">
+        <h2>Analyse de plusieurs messages</h2>
+        <p class="section-description">Importez un CSV de 1 à 250 lignes (5 Mo maximum). La colonne <code>text</code> est obligatoire ; <code>url</code> est facultative.</p>
+        <div class="batch-actions">
+          <form id="batch-form"><input type="file" id="batch-file" name="file" accept=".csv,text/csv" required><button class="btn btn-primary" type="submit" id="batch-btn">Analyser le fichier</button></form>
+          <button class="btn btn-outline" type="button" id="export-csv" hidden>Exporter les résultats CSV</button>
+        </div>
+        <p class="helper">Exemple fourni : <code>examples/test_emails.csv</code></p>
+        <div class="error" id="batch-error" role="alert" hidden></div>
+        <p class="success-line" id="batch-result-note" aria-live="polite"></p>
+        <div class="table-scroll"><table class="data-table" id="batch-table" hidden><thead><tr><th>Ligne</th><th>Verdict</th><th>Risque global</th><th>Texte</th><th>URL</th></tr></thead><tbody></tbody></table></div>
+      </article>
+    </section>
+
+    <section id="panel-comparison" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-header"><h2>Résultats et comparaison</h2><p>Mesures calculées sur les jeux de test du projet. À interpréter avec leurs limites.</p></div>
+      <article class="panel wide-panel">
+        <div class="table-header"><h3>Modèles de classification</h3><span class="small-pill" id="metrics-kind">Modèle actuel</span></div>
+        <p class="helper" id="metrics-warning">Chargement des métriques…</p>
+        <div class="table-scroll"><table class="data-table" id="metrics-table"><thead><tr><th>Modèle</th><th>Test</th><th>Accuracy</th><th>Macro-F1</th><th>Recall phishing</th><th>FPR</th><th>PR-AUC</th></tr></thead><tbody></tbody></table></div>
+      </article>
+      <article class="panel wide-panel top-gap">
+        <h3>Étude d'ablation : texte / URL / fusion</h3>
+        <p class="helper">Les trois modalités ont été comparées sur les mêmes 128 couples déclarés par le protocole V4.</p>
+        <div class="table-scroll"><table class="data-table" id="fusion-table"><thead><tr><th>Modalité</th><th>Test</th><th>Accuracy</th><th>Macro-F1</th><th>Recall</th><th>FPR</th><th>PR-AUC</th></tr></thead><tbody></tbody></table></div>
+        <p class="caution">Sur les 128 couples e-mail/URL, la fusion ne montre pas de gain en Accuracy ni en Macro-F1 par rapport au texte seul. La validation URL par groupes de domaines, réalisée séparément sur 9 933 URL brutes, est présentée ci-dessous.</p>
+      <article class="panel domain-panel top-gap"><h3>Validation URL par groupes de domaines distincts</h3><p class="helper">Évaluation complémentaire sur le corpus d’URL brutes V4 (Kaggle), différente du benchmark ISCX à 79 caractéristiques.</p><div class="table-scroll"><table class="data-table"><thead><tr><th>Jeu de test</th><th>Accuracy</th><th>Macro-F1</th><th>Recall phishing</th><th>FPR</th><th>Domaines partagés</th></tr></thead><tbody><tr><td>9 933 URL</td><td>78,39 %</td><td>78,33 %</td><td>82,92 %</td><td>26,18 %</td><td>0 groupe</td></tr></tbody></table></div><p class="helper">Split GroupShuffleSplit par groupe de domaine approché, non temporel. Source : <code>docs/EVALUATION_DOMAINES_URL_REELLES.json</code>.</p></article>
+      </article>
+    </section>
+
+    <section id="panel-iscx" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-header"><h2>Benchmark ISCX-URL2016</h2><p>Evaluation du classifieur URL sur les 79 caractéristiques numériques fournies avec le corpus.</p></div>
+      <article class="panel wide-panel">
+        <div class="table-header"><h3>Classification binaire : benign / phishing</h3><span class="small-pill">Données numériques · étude séparée</span></div>
+        <p class="helper" id="iscx-status">Chargement du benchmark…</p>
+        <div class="table-scroll"><table class="data-table" id="iscx-metrics"><thead><tr><th>Modèle</th><th>N test</th><th>Accuracy</th><th>Macro-F1</th><th>Recall phishing</th><th>FPR</th><th>PR-AUC</th></tr></thead><tbody></tbody></table></div>
+        <p class="caution">Ce benchmark utilise des variables numériques extraites à l'avance. Il n'est pas le modèle qui prédit les URL saisies dans l'analyse d'e-mail. Split aléatoire après déduplication : indépendance par domaines / campagnes non démontrée.</p>
+      </article>
+      <article class="panel wide-panel top-gap">
+        <h3>Tester des caractéristiques ISCX</h3>
+        <p class="section-description">Importez un CSV contenant exactement les 79 colonnes numériques du fichier All.csv, maximum 50 lignes et 2 Mo. Un fichier d'exemple est fourni : <code>models/iscx_feature_benchmark/examples_test_features.csv</code>.</p>
+        <form id="iscx-form" class="batch-actions"><input type="file" name="file" id="iscx-file" accept=".csv,text/csv" required><button class="btn btn-primary" type="submit" id="iscx-button">Tester les caractéristiques</button></form>
+        <div id="iscx-error" class="error" role="alert" hidden></div><p class="success-line" id="iscx-note"></p>
+        <div class="table-scroll"><table class="data-table" id="iscx-results" hidden><thead><tr><th>Ligne</th><th>Classe estimée</th><th>Score phishing</th></tr></thead><tbody></tbody></table></div>
+      </article>
+      <article class="panel wide-panel top-gap"><h3>Provenance et limites</h3>
+        <p>Les fichiers ont été transmis avec une capture du portail de téléchargement CIC/UNB. Le nom du dataset, le schéma et les effectifs concordent ; la capture et les empreintes SHA256 sont archivées avec le projet. Le contenu seul ne permet cependant pas d'authentifier cryptographiquement chaque fichier.</p>
+        <p>Les fichiers <code>Phishing.csv</code> et <code>All_BestFirst.csv</code> recoupent le corpus <code>All.csv</code> : ils ne sont pas utilisés comme tests externes indépendants. Les classes spam, malware et defacement sont exclues du benchmark binaire.</p>
+      </article>
+    </section>
+
+    <section id="panel-method" class="tab-panel" role="tabpanel" hidden>
+      <div class="section-header"><h2>Méthodologie et conformité EMSI</h2><p>Architecture, fonctionnalités livrées, reproductibilité et limites scientifiques.</p></div>
+      <div class="method-grid">
+        <article class="panel">
+          <h3>Chaîne de traitement</h3>
+          <ol class="numbered-list">
+            <li>Lecture du texte, d'un fichier .eml ou d'une URL, sans navigation web.</li>
+            <li>Baseline TF-IDF et régression logistique.</li>
+            <li>Modèle NLP amélioré : embeddings LSA et classificateur.</li>
+            <li>Modèle URL : caractéristiques lexicales et XGBoost.</li>
+            <li>Fusion pondérée 65 % texte, 35 % URL lorsqu'un lien est présent.</li>
+            <li>Verdict, explications, conseils et rapport PDF.</li>
+          </ol>
+        </article>
+        <article class="panel">
+          <h3>Points de contrôle scientifique</h3>
+          <ul class="status-list">
+            <li><span class="dot ok"></span>Code d'analyse et tests automatisés</li>
+            <li><span class="dot ok"></span>Métriques sur corpus externes enregistrées</li>
+            <li><span class="dot ok"></span>Rapport et présentation disponibles</li>
+            <li><span class="dot pending"></span>Validation manuelle d'un échantillon de labels</li>
+            <li><span class="dot pending"></span>Validation temporelle / par campagne indépendante</li>
+            <li><span class="dot pending"></span>ISCX-URL2016 : source documentée, contrôle par domaine impossible sans URL brutes</li>
+          </ul>
+          <div class="source-box" id="source-box">Chargement des sources…</div>
+          <p class="helper">Source de référence : UNB / CIC · ISCX-URL2016. Le modèle d'URL saisies reste entraîné sur un corpus Kaggle distinct du benchmark ISCX.</p>
+        </article>
+      </div>
+      <article class="panel wide-panel top-gap">
+        <h3>Documents et API</h3>
+        <p>Le projet contient un rapport expérimental, une présentation de soutenance, les scripts d'entraînement et d'audit ainsi que des exemples fictifs d'e-mails.</p>
+        <p><strong>API locale :</strong> <a href="/docs" target="_blank" rel="noopener noreferrer">Documentation interactive FastAPI</a> &nbsp;·&nbsp; <strong>Tests :</strong> <code>TESTER_WINDOWS.bat</code> &nbsp;·&nbsp; <strong>Données :</strong> <code>data/</code></p>
+        <p class="helper">Limites : pas d'analyse des pièces jointes, SPF/DKIM/DMARC, réputation, redirections ou DNS. Aucune URL malveillante n'est visitée. Le système est pédagogique et non un filtre de sécurité opérationnel.</p>
+      </article>
+    </section>
+  </main>
+  <footer>PhishFusion AI · Projet 03 · EMSI 2026–2027 <span>Ahmed FATIH · Yahya NORRI · Encadrant : Moumen Idrissi</span></footer>
+  </div>
+</div>
+</body>
+</html>

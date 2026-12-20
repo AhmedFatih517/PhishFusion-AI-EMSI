@@ -1,0 +1,10 @@
+{
+  "email_source": "URL + auteur + licence du corpus emails",
+  "url_source": "ISCX-URL2016 https://www.unb.ca/cic/datasets/url-2016.html",
+  "email_license": "a verifier et renseigner",
+  "url_license": "a verifier et renseigner",
+  "label_audit_completed": false,
+  "label_audit_notes": "Detailler les faux labels spam, la verification manuelle, la politique de dedoublonnage et l'exclusion de malware/defacement.",
+  "split_policy": "seed=42, stratification texte, URL split par domaine approximatif si possible",
+  "paired_eval_source": "jeu externe et independant, si disponible"
+}

@@ -1,0 +1,46 @@
+{
+  "model": "DistilBERT fine-tuned for phishing email classification",
+  "model_source": "distilbert/distilbert-base-uncased",
+  "model_license": "Apache-2.0 (base checkpoint; see Hugging Face model card)",
+  "experiment_date_utc": "2026-12-17T17:03:15.252397+00:00",
+  "dataset": "data/emails_reels.csv",
+  "dataset_sha256": "8f3eb70ee24705e19887cf810de3fcf87cd5079904ab149dc6754c98aea061b1",
+  "label_mapping": {
+    "0": "legitimate",
+    "1": "phishing"
+  },
+  "privacy_preprocessing": "Credentials, user IDs and email addresses masked in-memory before tokenization; source CSV unchanged.",
+  "random_seed": 42,
+  "split": "stratified 70/15/15 train/validation/test",
+  "n_total": 2918,
+  "n_train": 2042,
+  "n_validation": 438,
+  "n_test": 438,
+  "class_counts_total": {
+    "legitimate": 1396,
+    "phishing": 1522
+  },
+  "epochs_requested": 3,
+  "best_epoch": 1,
+  "batch_size": 16,
+  "max_length": 192,
+  "learning_rate": 2e-05,
+  "device": "cuda",
+  "accuracy": 0.9863013698630136,
+  "macro_f1": 0.9862873601602938,
+  "recall_phishing": 0.9780701754385965,
+  "precision_phishing": 0.9955357142857143,
+  "fpr": 0.004761904761904762,
+  "pr_auc": 0.9994681055048101,
+  "confusion_matrix": [
+    [
+      209,
+      1
+    ],
+    [
+      5,
+      223
+    ]
+  ],
+  "limits": "Corpus email anglais et relativement réduit; split aléatoire stratifié, sans séparation par campagne/date. Les résultats ne prouvent pas la généralisation à d'autres langues ou à de nouvelles campagnes. Le jeu de test final n'est pas utilisé pour choisir l'époque."
+}

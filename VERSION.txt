@@ -1,0 +1,12 @@
+PhishFusion AI | EMSI | Préparation finale des livrables
+Date: 2026-12-17
+Étudiants: Ahmed FATIH / Yahya NORRI
+Encadrant: Moumen Idrissi
+Interface: HTML/CSS/JS + FastAPI (7860) et Streamlit (8501).
+NLP principal: embeddings LSA + Logistic Regression, entraînés et mesurés.
+DistilBERT: pipeline amélioré 70/15/15 + notebook Colab GPU livrés; poids et métriques à ajouter après exécution réelle.
+Fusion: évaluation répétée 4 plis × 10; Macro-F1 non améliorée au seuil 0,5, PR-AUC moyenne supérieure; limites documentées.
+Audit manuel: échantillon de 80 exemples redigés préparé, revue humaine en attente.
+Licences: provenance documentée; confirmation Kaggle directe et conditions ISCX à faire avant redistribution publique.
+ISCX: benchmark séparé sur 79 caractéristiques numériques, sans URL brutes.
+Tests: exécuter `python -m pytest -q`; démarrage Streamlit à confirmer sur PC Windows.

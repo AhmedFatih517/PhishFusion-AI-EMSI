@@ -1,0 +1,2 @@
+Datasets reels non inclus. Ils seront telecharges localement par TOUT_COMPLETER_WINDOWS.bat.
+ISCX originel: placer ici ISCX_Benign_urls.csv et ISCX_Phishing_urls.csv si obtenus chez UNB.

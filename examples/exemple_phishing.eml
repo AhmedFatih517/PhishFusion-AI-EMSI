@@ -1,0 +1,15 @@
+From: "Verification Security" <support@alert-security.example>
+To: student@example.com
+Subject: URGENT - Confirm your account
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="BOUNDARY"
+
+--BOUNDARY
+Content-Type: text/plain; charset="utf-8"
+
+Your bank account is blocked. Verify password immediately at http://198.51.100.12/login/verify/account
+--BOUNDARY
+Content-Type: text/html; charset="utf-8"
+
+<html><body><p>Your account is blocked.</p><a href="http://198.51.100.12/login/verify/account">Verify now</a></body></html>
+--BOUNDARY--

@@ -1,0 +1,16 @@
+Projet: PhishFusion AI, Projet 03, EMSI 2026–2027
+Étudiants: Ahmed FATIH et Yahya NORRI
+Encadrant: Moumen Idrissi
+Livrables: application locale HTML/CSS/JavaScript + FastAPI ; corpus ISCX-URL2016 numérique et modèle XGBoost, modèles V4 observés (application réelle importée au lancement), rapport PDF 12 pages et présentation 11 diapositives.
+Vérification code après les ajouts du 17/12/2026: `python -m pytest -q` -> 51 passed, 49 warnings (avertissements de version sklearn/XGBoost dans l’environnement de préparation).
+Modèle URL brut activé seulement si le bundle réel V4/V5 est présent sur le PC de l'étudiant et importé avec contrôle des empreintes ; bundle d'archive de secours est DEMO.
+Source CIC: capture fournie par les étudiants le 17/11/2026 ; hashes locaux dans docs/preuves. Les URL brutes et la séparation par domaine ne sont pas fournies par ces CSV.
+Important: l'absence d'amélioration de Macro-F1 pour la fusion sur les 128 exemples appariés est déclarée dans le rapport.
+
+Audit supplementaire : 15 367 lignes binaires ISCX, 544 doublons exacts, 0 contradiction de labels.
+Rapport machine : docs/AUDIT_SCIENTIFIQUE_COMPLEMENTAIRE.json
+Protocole de domaines : VALIDER_DOMAINES_WINDOWS.bat, applicable seulement aux URL brutes de V4 ; pas aux 79 features anonymisees ISCX.
+
+DistilBERT: notebook Colab et pipeline train/validation/test livrés; aucun poids ni score n’est présent avant exécution GPU.
+Streamlit: code compilé; exécution Windows reste à confirmer.
+Audit: échantillon manuel de 80 lignes prêt, non rempli; licences documentées avec deux vérifications restantes (Kaggle original et conditions ISCX).

@@ -1,0 +1,172 @@
+{
+  "created_utc": "2026-11-17T11:41:35.430734+00:00",
+  "iscx": {
+    "dataset": "ISCX-URL2016 features numériques issus des CSV transmis",
+    "files": {
+      "All.csv": "39bd96b0c4738daf7be9db7fb9561512afa5599ab34484aa5b7e70c1c55034c5",
+      "Phishing.csv": "99c732baf469f76fe7fa79e28291b3fb685d06b86e307f26ba09fd2ba7d8ae99"
+    },
+    "features_numeric_count": 79,
+    "raw_url_present": false,
+    "row_count": 36707,
+    "all_label_counts": {
+      "benign": 7781,
+      "defacement": 7930,
+      "malware": 6712,
+      "phishing": 7586,
+      "spam": 6698
+    },
+    "binary_labels_kept": {
+      "benign": 7781,
+      "phishing": 7586
+    },
+    "excluded_categories": [
+      "defacement",
+      "malware",
+      "spam"
+    ],
+    "phishing_csv_label_counts": {
+      "benign": 7781,
+      "phishing": 7586
+    },
+    "phishing_csv_same_schema": true,
+    "phishing_csv_rows_missing_in_all": 0,
+    "phishing_csv_other_classes": 0,
+    "unique_numeric_vectors": 26953,
+    "duplicated_numeric_rows": 9754,
+    "feature_vectors_with_conflicting_labels": 0,
+    "conflict_examples": [],
+    "missing_or_nan_top_12": {
+      "NumberRate_Extension": 10130,
+      "Entropy_DirectoryName": 8468,
+      "avgpathtokenlen": 280,
+      "Entropy_Filename": 236,
+      "Entropy_Extension": 40,
+      "argPathRatio": 10,
+      "NumberRate_DirectoryName": 10,
+      "NumberRate_FileName": 10,
+      "Entropy_Afterpath": 6,
+      "NumberRate_AfterPath": 3
+    },
+    "sample_numeric_evidence": {
+      "defacement": [
+        {
+          "line": 2,
+          "feature_digest": "c23f1c05bbf5e145"
+        },
+        {
+          "line": 3,
+          "feature_digest": "64cf1373e77ca933"
+        },
+        {
+          "line": 4,
+          "feature_digest": "34cb0cc7d5f82487"
+        },
+        {
+          "line": 5,
+          "feature_digest": "9feed6281b6c9679"
+        },
+        {
+          "line": 6,
+          "feature_digest": "69b522fa50fe0c51"
+        }
+      ],
+      "benign": [
+        {
+          "line": 7932,
+          "feature_digest": "fdacf0b64309183d"
+        },
+        {
+          "line": 7933,
+          "feature_digest": "8307b8df71918624"
+        },
+        {
+          "line": 7934,
+          "feature_digest": "2999eee6491f5bc8"
+        },
+        {
+          "line": 7935,
+          "feature_digest": "3f9d03e0012bc5f7"
+        },
+        {
+          "line": 7936,
+          "feature_digest": "007930b27e3f19a7"
+        }
+      ],
+      "malware": [
+        {
+          "line": 15713,
+          "feature_digest": "0f6eb1115a6c99ad"
+        },
+        {
+          "line": 15714,
+          "feature_digest": "0f6eb1115a6c99ad"
+        },
+        {
+          "line": 15715,
+          "feature_digest": "0f6eb1115a6c99ad"
+        },
+        {
+          "line": 15716,
+          "feature_digest": "296566f4f796ac07"
+        },
+        {
+          "line": 15717,
+          "feature_digest": "0fed7d397bd40b41"
+        }
+      ],
+      "phishing": [
+        {
+          "line": 22425,
+          "feature_digest": "e856e04d4f13b51d"
+        },
+        {
+          "line": 22426,
+          "feature_digest": "e2baf1022b0ef800"
+        },
+        {
+          "line": 22427,
+          "feature_digest": "7d2d7583cdeb6e4b"
+        },
+        {
+          "line": 22428,
+          "feature_digest": "ba7e2fbe86a24ecd"
+        },
+        {
+          "line": 22429,
+          "feature_digest": "3e23516383fa9207"
+        }
+      ],
+      "spam": [
+        {
+          "line": 30011,
+          "feature_digest": "acb74a1f31674908"
+        },
+        {
+          "line": 30012,
+          "feature_digest": "0e1ea0b16be7ffe2"
+        },
+        {
+          "line": 30013,
+          "feature_digest": "298fc63057d4ca5d"
+        },
+        {
+          "line": 30014,
+          "feature_digest": "16f7d82dcfbff8ed"
+        },
+        {
+          "line": 30015,
+          "feature_digest": "e8eb0d792c4bf3b9"
+        }
+      ]
+    },
+    "source_taxonomy_consistency": true,
+    "manual_verification_semantic_labels": "NON POSSIBLE avec des caractéristiques numériques seules : URL originales absentes",
+    "domain_group_validation_iscx": "NON POSSIBLE : domaine, URL et dates absents des CSV ISCX",
+    "interpretation": "Audit automatique de cohérence des étiquettes de source ; ne constitue pas une nouvelle annotation humaine"
+  },
+  "raw_url_domain_holdout": {
+    "status": "NON_EXECUTE",
+    "reason": "urls_reelles.csv à URLs brutes absent dans ce ZIP ; disponible sur le PC V4 de l’étudiant"
+  }
+}

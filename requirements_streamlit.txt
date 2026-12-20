@@ -1,0 +1,2 @@
+streamlit>=1.39,<2
+tldextract>=5.1,<6

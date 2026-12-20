@@ -1,0 +1,205 @@
+{
+  "version": "3.0",
+  "mode": "real",
+  "source": "CORPUS FOURNIS : provenance dans provenance.json (validation externe à effectuer)",
+  "created_utc": "2026-11-16T10:13:49.663909+00:00",
+  "audit_email": {
+    "rows_received": 2918,
+    "rows_retained": 2918,
+    "rows_excluded": 0,
+    "conflicting_duplicates_removed": 0,
+    "phishing": 1522,
+    "legitimate": 1396
+  },
+  "audit_url": {
+    "rows_received": 36000,
+    "rows_retained": 35998,
+    "rows_excluded": 2,
+    "conflicting_duplicates_removed": 1,
+    "phishing": 17999,
+    "legitimate": 17999
+  },
+  "files_sha256": {
+    "email": "8f3eb70ee24705e19887cf810de3fcf87cd5079904ab149dc6754c98aea061b1",
+    "url": "7c2af29a0b58736701bef94080378294914fd68611a7f9d6b8400a55d311317a"
+  },
+  "splits": {
+    "email": "Stratifié aléatoire; risque de proximité entre campagnes et sources à auditer.",
+    "url": "Domain-group split (approx. eTLD+1), URL du même groupe exclues des deux ensembles.",
+    "train_email": 2188,
+    "test_email": 730,
+    "train_url": 26065,
+    "test_url": 9933,
+    "seed": 42
+  },
+  "text_baseline": {
+    "n_test": 730,
+    "accuracy": 0.9918,
+    "macro_f1": 0.9918,
+    "recall_phishing": 0.9921,
+    "precision_phishing": 0.9921,
+    "fpr": 0.0086,
+    "pr_auc": 0.9996,
+    "confusion_matrix": [
+      [
+        346,
+        3
+      ],
+      [
+        3,
+        378
+      ]
+    ]
+  },
+  "text_embeddings_lsa": {
+    "n_test": 730,
+    "accuracy": 0.9932,
+    "macro_f1": 0.9931,
+    "recall_phishing": 0.9974,
+    "precision_phishing": 0.9896,
+    "fpr": 0.0115,
+    "pr_auc": 0.9985,
+    "confusion_matrix": [
+      [
+        345,
+        4
+      ],
+      [
+        1,
+        380
+      ]
+    ]
+  },
+  "url_xgboost": {
+    "n_test": 9933,
+    "accuracy": 0.7832,
+    "macro_f1": 0.7828,
+    "recall_phishing": 0.8227,
+    "precision_phishing": 0.7638,
+    "fpr": 0.2566,
+    "pr_auc": 0.8908,
+    "confusion_matrix": [
+      [
+        3677,
+        1269
+      ],
+      [
+        884,
+        4103
+      ]
+    ]
+  },
+  "fusion": {
+    "text_only": {
+      "n_test": 128,
+      "accuracy": 0.9922,
+      "macro_f1": 0.9884,
+      "recall_phishing": 0.9643,
+      "precision_phishing": 1.0,
+      "fpr": 0.0,
+      "pr_auc": 0.9929,
+      "confusion_matrix": [
+        [
+          100,
+          0
+        ],
+        [
+          1,
+          27
+        ]
+      ]
+    },
+    "url_only": {
+      "n_test": 128,
+      "accuracy": 0.3672,
+      "macro_f1": 0.3668,
+      "recall_phishing": 0.8929,
+      "precision_phishing": 0.2427,
+      "fpr": 0.78,
+      "pr_auc": 0.555,
+      "confusion_matrix": [
+        [
+          22,
+          78
+        ],
+        [
+          3,
+          25
+        ]
+      ]
+    },
+    "fusion": {
+      "n_test": 128,
+      "accuracy": 0.9922,
+      "macro_f1": 0.9884,
+      "recall_phishing": 0.9643,
+      "precision_phishing": 1.0,
+      "fpr": 0.0,
+      "pr_auc": 0.9988,
+      "confusion_matrix": [
+        [
+          100,
+          0
+        ],
+        [
+          1,
+          27
+        ]
+      ]
+    },
+    "evaluation_kind": "Externe indépendant sans doublon exact ; contrôle de campagnes non garanti",
+    "overlap_url_domain_groups": 33
+  },
+  "fusion_comment": "Evaluation sur corpus apparié séparé; audits temporels / campagnes et seuils restent nécessaires.",
+  "limitations": "Les scores ne sont pas calibres. Qualite des labels, campagnes, temps et domaines a auditer. Les tests synthétiques ne valident pas une efficacité réelle.",
+  "provenance": {
+    "version": "4.0",
+    "created_utc": "2026-11-16T10:13:34.343256+00:00",
+    "email_source": "https://zenodo.org/records/8339691 (Nazario_5.csv)",
+    "url_source": "https://www.kaggle.com/datasets/sid321axn/malicious-urls-dataset (malicious_phish.csv)",
+    "label_audit_completed": true,
+    "label_audit_scope": "schema and taxonomy only; individual email/URL annotations were not manually audited",
+    "ISCX_2016_original_used": false,
+    "reason_ISCX": "Official provider download form requires access; Kaggle URL dataset is not certified ISCX-only",
+    "raw_checksums": {
+      "Nazario_5_MD5": "45db8330ea4aabbf72f5199949ae03e5",
+      "Kaggle_URL_SHA256": "d83ce942075dd63ed4d11560cfdcd9d512caa3d680e292f22cab484e8f074d01"
+    },
+    "prepared_checksums": {
+      "email_SHA256": "8f3eb70ee24705e19887cf810de3fcf87cd5079904ab149dc6754c98aea061b1",
+      "url_SHA256": "7c2af29a0b58736701bef94080378294914fd68611a7f9d6b8400a55d311317a"
+    },
+    "email_audit": {
+      "total_retained_before_pair_holdout": 3046,
+      "training_pool": 2918,
+      "paired_candidate": 128,
+      "phishing_training": 1522,
+      "legitimate_training": 1396,
+      "contradiction_keys_excluded": 0,
+      "scope": "Nazario_5 - label 0/1, phishing/legitimate; not spam=phishing",
+      "label_review": "mapping source-level audited; individual labels not independently re-annotated"
+    },
+    "url_audit": {
+      "input_label_counts": {
+        "phishing": 94111,
+        "benign": 428103,
+        "defacement": 96457,
+        "malware": 32520
+      },
+      "retained_phishing": 18000,
+      "retained_benign": 18000,
+      "invalid_url_rows": 363,
+      "conflicting_urls_excluded": 130,
+      "scope": "Malicious URLs Kaggle (source mix; not verified original-only ISCX-URL2016)",
+      "excluded_classes": "malware, defacement, spam",
+      "sampling": "class-wise reservoir sample seed=42 across all rows, cap=18000; exact dedup",
+      "url_status": "raw URLs; no visit, no DNS"
+    },
+    "paired_test_count": 128,
+    "ethics": "Never open email URLs; data remains on local computer. Do not publish raw private emails or clickable attack links.",
+    "sources_used": {
+      "email": "local-cache",
+      "url": "local-cache"
+    }
+  }
+}

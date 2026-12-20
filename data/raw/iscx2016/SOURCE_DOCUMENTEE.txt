@@ -1,0 +1,6 @@
+Dataset: ISCX-URL2016, 79 features, CSV.
+Page CICResearch observée : https://cicresearch.ca/CICDataset/ISCX-URL-2016/browse.php?t=1794908586758
+Page référence officielle UNB : https://www.unb.ca/cic/datasets/url-2016.html
+Capture : docs/preuves/Capture_portail_CIC_ISCX_2026-11-17.png
+Hash SHA256 des trois CSV : docs/preuves/PROVENANCE_ISCX_2026-11-17.json
+Ces CSV ne contiennent pas des URL brutes ; preuve non cryptographique, aucune validation par domaine possible.

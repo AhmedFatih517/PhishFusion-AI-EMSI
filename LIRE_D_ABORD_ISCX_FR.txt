@@ -1,0 +1,20 @@
+PHISHFUSION AI - VERSION CLASSROOM + BENCHMARK ISCX-URL2016
+EMSI 2026-2027 / Ahmed FATIH / Yahya NORRI / Encadrant: Moumen Idrissi
+
+1. EXTRAIRE LE ZIP DANS TELECHARGEMENTS
+2. CONSERVER LE DOSSIER V4/V5 D'ORIGINE (MODELE REEL DE TEXTES ET URL BRUTES)
+3. DOUBLE-CLIQUER SUR : LANCER_WINDOWS.bat
+4. OUVRIR : http://127.0.0.1:7860
+5. OUVRIR L'ONGLET : Benchmark ISCX
+6. IMPORTER : models/iscx_feature_benchmark/examples_test_features.csv
+7. POUR REPRODUIRE L'ETUDE : ENTRAINER_ISCX_NUMERIQUE_WINDOWS.bat
+8. VOIR docs/ISCX_DATASET_BENCHMARK_FR.md ET RAPPORT PDF MIS A JOUR
+
+IMPORTANT :
+- Les CSV All.csv, Phishing.csv et All_BestFirst.csv contiennent des caractéristiques numériques,
+  pas les URL brutes. N'utilisez pas PREPARER_ISCX2016_WINDOWS.bat sur ces trois fichiers.
+- Le benchmark ISCX est distinct de la classification URL en direct du formulaire principal.
+- Le fichier All.csv a été évalué en train/test 80/20 après suppression des doublons;
+  aucun test réellement indépendant par domaine/campagne n'est prouvable sans URL brutes.
+- Une preuve de téléchargement UNB/CIC et la licence doivent encore être conservées.
+- L'évaluation des 128 couples email+URL n'est pas remplacée par ce benchmark de features.

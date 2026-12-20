@@ -1,0 +1,24 @@
+{
+  "matrices_and_metrics_consistent": true,
+  "checks_failed": [],
+  "iscx_label_coherence_verified": true,
+  "iscx_conflicting_duplicate_feature_vectors": 0,
+  "iscx_domain_split_possible": false,
+  "methodological_limits": [
+    "Le modèle URL brut de V4 utilise Kaggle, pas les 79 features ISCX ; benchmark ISCX séparé.",
+    "Labels individuels du corpus brut V4 non vérifiés sémantiquement.",
+    "Échantillon apparié limité (128 couples).",
+    "Groupes domaines appariés recouvrent ceux du corpus URL.",
+    "Aucun gain de Macro-F1 de la fusion sur texte seul.",
+    "La validation croisée répétée montre une PR-AUC moyenne plus élevée pour la fusion, sans gain de Macro-F1 au seuil 0,5."
+  ],
+  "note": "PR-AUC déclarée ; requiert scores de prédiction par exemple pour vérification indépendante.",
+  "fusion_repeated_cv": {
+    "protocol": "RepeatedStratifiedKFold 4 folds x 10 repeats; fixed weights 0.65 text / 0.35 URL; threshold 0.5",
+    "text_only_macro_f1_mean": 0.9879,
+    "fusion_macro_f1_mean": 0.9879,
+    "text_only_pr_auc_mean": 0.9929,
+    "fusion_pr_auc_mean": 0.9987,
+    "interpretation": "No mean Macro-F1 gain; mean PR-AUC is higher for fusion. Exploratory due to 128 pairs and URL-label/domain-overlap limitations."
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "created_utc": "2026-12-17T15:00:07.302037+00:00",
+  "protocol": "RepeatedStratifiedKFold 4 folds x 10 repeats; threshold 0.5; fixed weights, no tuning",
+  "n_pairs": 128,
+  "class_counts": {
+    "legitimate": 100,
+    "phishing": 28
+  },
+  "weights": {
+    "text": 0.65,
+    "url": 0.35
+  },
+  "metrics_mean_std": {
+    "fusion": {
+      "accuracy": {
+        "mean": 0.9922000000000001,
+        "std": 0.013682105101189659
+      },
+      "macro_f1": {
+        "mean": 0.9879249999999999,
+        "std": 0.021180951166264755
+      },
+      "recall_phishing": {
+        "mean": 0.964275,
+        "std": 0.06266579547948725
+      },
+      "precision_phishing": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "fpr": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "pr_auc": {
+        "mean": 0.9986574999999999,
+        "std": 0.004774767412780849
+      },
+      "n_folds": 40
+    },
+    "text_only": {
+      "accuracy": {
+        "mean": 0.9922000000000001,
+        "std": 0.013682105101189659
+      },
+      "macro_f1": {
+        "mean": 0.9879249999999999,
+        "std": 0.021180951166264755
+      },
+      "recall_phishing": {
+        "mean": 0.964275,
+        "std": 0.06266579547948725
+      },
+      "precision_phishing": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "fpr": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "pr_auc": {
+        "mean": 0.992885,
+        "std": 0.01491152625939463
+      },
+      "n_folds": 40
+    },
+    "url_only": {
+      "accuracy": {
+        "mean": 0.3671875,
+        "std": 0.05694743499547721
+      },
+      "macro_f1": {
+        "mean": 0.3635825,
+        "std": 0.05932055417337146
+      },
+      "recall_phishing": {
+        "mean": 0.89284,
+        "std": 0.11089805390075319
+      },
+      "precision_phishing": {
+        "mean": 0.2429775,
+        "std": 0.025265254214292415
+      },
+      "fpr": {
+        "mean": 0.78,
+        "std": 0.07578647467450733
+      },
+      "pr_auc": {
+        "mean": 0.607805,
+        "std": 0.1556851242832048
+      },
+      "n_folds": 40
+    }
+  },
+  "limitations": [
+    "Seulement 128 couples dans le corpus apparié.",
+    "Le label du couple provient de l'email; il ne constitue pas une annotation indépendante de chaque URL.",
+    "33 groupes de domaines des URL appariées recouvrent le corpus URL d'entraînement selon l'audit antérieur.",
+    "Validation exploratoire; elle ne remplace pas un test externe par campagne et dans le temps."
+  ]
+}

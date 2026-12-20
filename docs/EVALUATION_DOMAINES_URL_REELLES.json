@@ -1,0 +1,48 @@
+{
+  "protocol": "XGBoost URL lexicale - GroupShuffleSplit disjoint par groupe de domaine",
+  "date_utc": "2026-11-17T12:07:50.345568+00:00",
+  "source": "Corpus URL brutes (Kaggle V4, distinct de ISCX 79 features)",
+  "path": "/mnt/data/urls_reelles.csv",
+  "sha256": "7c2af29a0b58736701bef94080378294914fd68611a7f9d6b8400a55d311317a",
+  "counts": {
+    "rows_read": 35998,
+    "train": 26065,
+    "test": 9933,
+    "groups_train": 13911,
+    "groups_test": 4638,
+    "overlap": 0,
+    "class_train": {
+      "legitime": 13053,
+      "phishing": 13012
+    },
+    "class_test": {
+      "legitime": 4946,
+      "phishing": 4987
+    }
+  },
+  "metrics": {
+    "n_test": 9933,
+    "accuracy": 0.7839,
+    "macro_f1": 0.7833,
+    "recall_phishing": 0.8292,
+    "precision_phishing": 0.7615,
+    "fpr": 0.2618,
+    "pr_auc": 0.8914,
+    "confusion_matrix": [
+      [
+        3651,
+        1295
+      ],
+      [
+        852,
+        4135
+      ]
+    ]
+  },
+  "caveats": [
+    "Séparation par groupe de domaine approximée hors-ligne (fonction src/quality.py)",
+    "Pas un split par campagne/date",
+    "Labels selon corpus public source; sans vérification manuelle des URLs réelles",
+    "Ne valide pas ISCX 79 features, qui ne contient pas les domaines"
+  ]
+}

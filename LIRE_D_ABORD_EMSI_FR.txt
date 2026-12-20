@@ -1,0 +1,13 @@
+PHISHFUSION AI — EMSI — À LIRE AVANT UTILISATION
+
+1. Extraire le ZIP intégralement dans un dossier.
+2. Pour Streamlit : double-cliquer LANCER_STREAMLIT_WINDOWS.bat ; ouvrir http://127.0.0.1:8501.
+3. Pour l'interface HTML/CSS/JS : LANCER_WINDOWS.bat ; ouvrir http://127.0.0.1:7860.
+4. Le bundle, les corpus, les rapports et les modèles LSA/XGBoost sont inclus.
+5. DistilBERT : ouvrir `notebooks/PhishFusion_AI_DistilBERT_Training.ipynb` dans Google Colab, activer un GPU, téléverser le ZIP et exécuter les cellules. Les poids et métriques ne sont pas inclus tant que cet entraînement n'a pas été exécuté.
+6. Fusion : résultats de validation croisée dans `models/fusion_cv_metrics.json`; les limites sont expliquées dans `docs/VALIDATION_FUSION_CV.md`.
+7. Audit manuel : remplir `data/audit_manuel_echantillon.csv` selon `docs/REVUE_MANUELLE_DATASET.md`; ne jamais ouvrir les URL.
+8. Licences et sources : `docs/AUDIT_PROVENANCE_LICENCES.md`. Vérifier Kaggle/ISCX avant toute redistribution publique.
+9. Rapport et PowerPoint dans `docs/`.
+
+Étudiants: Ahmed FATIH, Yahya NORRI ; Encadrant: Moumen Idrissi.

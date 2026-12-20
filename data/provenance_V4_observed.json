@@ -1,0 +1,50 @@
+{
+  "version": "4.0",
+  "created_utc": "2026-11-16T10:13:34.343256+00:00",
+  "email_source": "https://zenodo.org/records/8339691 (Nazario_5.csv)",
+  "url_source": "https://www.kaggle.com/datasets/sid321axn/malicious-urls-dataset (malicious_phish.csv)",
+  "label_audit_completed": true,
+  "label_audit_scope": "schema and taxonomy only; individual email/URL annotations were not manually audited",
+  "ISCX_2016_original_used": false,
+  "reason_ISCX": "Official provider download form requires access; Kaggle URL dataset is not certified ISCX-only",
+  "raw_checksums": {
+    "Nazario_5_MD5": "45db8330ea4aabbf72f5199949ae03e5",
+    "Kaggle_URL_SHA256": "d83ce942075dd63ed4d11560cfdcd9d512caa3d680e292f22cab484e8f074d01"
+  },
+  "prepared_checksums": {
+    "email_SHA256": "8f3eb70ee24705e19887cf810de3fcf87cd5079904ab149dc6754c98aea061b1",
+    "url_SHA256": "7c2af29a0b58736701bef94080378294914fd68611a7f9d6b8400a55d311317a"
+  },
+  "email_audit": {
+    "total_retained_before_pair_holdout": 3046,
+    "training_pool": 2918,
+    "paired_candidate": 128,
+    "phishing_training": 1522,
+    "legitimate_training": 1396,
+    "contradiction_keys_excluded": 0,
+    "scope": "Nazario_5 - label 0/1, phishing/legitimate; not spam=phishing",
+    "label_review": "mapping source-level audited; individual labels not independently re-annotated"
+  },
+  "url_audit": {
+    "input_label_counts": {
+      "phishing": 94111,
+      "benign": 428103,
+      "defacement": 96457,
+      "malware": 32520
+    },
+    "retained_phishing": 18000,
+    "retained_benign": 18000,
+    "invalid_url_rows": 363,
+    "conflicting_urls_excluded": 130,
+    "scope": "Malicious URLs Kaggle (source mix; not verified original-only ISCX-URL2016)",
+    "excluded_classes": "malware, defacement, spam",
+    "sampling": "class-wise reservoir sample seed=42 across all rows, cap=18000; exact dedup",
+    "url_status": "raw URLs; no visit, no DNS"
+  },
+  "paired_test_count": 128,
+  "ethics": "Never open email URLs; data remains on local computer. Do not publish raw private emails or clickable attack links.",
+  "sources_used": {
+    "email": "local-cache",
+    "url": "local-cache"
+  }
+}
